@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // สำหรับเริ่มต้นทดสอบใช้งานระบบจัดตารางสอน (ควรเปลี่ยนเป็น request.auth != null เมื่อเปิดใช้งาน Authentication)
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
